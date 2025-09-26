@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ride Hailing - Design Patterns Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>RideSwift</h1>
+            <p>Demonstrating Behavioral Design Patterns</p>
+        </header>
+
+        <main>
+            <!-- Booking Form (Command Pattern Invoker) -->
+            <div id="booking-form" class="card active">
+                <h2>Book a Ride</h2>
+                <form id="ride-form">
+                    <input type="text" id="rider-name" placeholder="Your Name (e.g., Alex)" required>
+                    <input type="text" id="destination" placeholder="Enter Destination (e.g., Airport)" required>
+                    
+                    <!-- Fare Strategy Selection (Strategy Pattern) -->
+                    <fieldset>
+                        <legend>Choose Fare Strategy</legend>
+                        <div class="strategy-options">
+                            <label><input type="radio" name="strategy" value="normal" checked> Normal</label>
+                            <label><input type="radio" name="strategy" value="surge"> Surge</label>
+                            <label><input type="radio" name="strategy" value="discount"> Discount</label>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" id="book-btn">Request Ride</button>
+                </form>
+            </div>
+
+            <!-- Ride Status Display -->
+            <div id="ride-status-card" class="card">
+                <h2>Ride Status</h2>
+                <div id="loader" class="hidden"></div>
+                <div id="status-content">
+                    <p><strong>Status:</strong> <span id="status-text"></span></p>
+                    <p><strong>From:</strong> You</p>
+                    <p><strong>To:</strong> <span id="dest-text"></span></p>
+                    <div id="driver-info" class="hidden">
+                        <hr>
+                        <p><strong>Driver:</strong> <span id="driver-name"></span></p>
+                        <p><strong>Vehicle:</strong> <span id="driver-car"></span> (<span id="driver-plate"></span>)</p>
+                    </div>
+                    <div id="fare-info" class="hidden">
+                        <hr>
+                        <p><strong>Fare Est:</strong> ₹<span id="fare-amount"></span></p>
+                        <p><strong>Type:</strong> <span id="fare-strategy"></span></p>
+                    </div>
+                </div>
+                <div class="ride-actions">
+                    <button id="cancel-btn" class="danger">Cancel Ride</button>
+                </div>
+            </div>
+
+            <!-- Simulation Controls for Observer Pattern -->
+            <div id="simulation-controls" class="card hidden">
+                <h2>Driver Simulation</h2>
+                <p>Trigger events to test notifications.</p>
+                <div class="sim-buttons">
+                    <button id="sim-accept-btn">Driver Accepts</button>
+                    <button id="sim-cancel-btn" class="danger">Driver Cancels</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Notification Panel (Observer Pattern) -->
+        <aside id="notification-panel" class="card">
+            <h3>Notifications</h3>
+            <ul id="notification-list">
+                <li>Welcome! Book a ride to start.</li>
+            </ul>
+        </aside>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
